@@ -2,18 +2,16 @@
 
 <img src="apps/web/public/brand/kkakkung-logo.png" alt="까꿍 로고" width="130" />
 
-# 까꿍 — 몸으로 플레이하는 3D 멀티플레이 숨바꼭질
+# 까꿍 — 몸으로 움직이는 3D 숨바꼭질
 
-<strong>몸을 움직여 숨고, 발견한 길을 공유한다</strong><br/>웹캠 동작 인식과 실시간 지도를 결합한 브라우저 멀티플레이 게임
+웹캠으로 몸과 고개를 움직여 미로를 탐색하는 실시간 멀티플레이 게임입니다.
+도망자 3명과 술래 3명이 좁은 시야 속에서 3분 동안 탈출과 포획을 겨룹니다.
 
-![React](https://img.shields.io/static/v1?label=React&message=19&color=087EA4&style=flat-square&logo=react&logoColor=white)
-![Three.js](https://img.shields.io/static/v1?label=Three.js&message=3D&color=202124&style=flat-square&logo=threedotjs&logoColor=white)
-![MediaPipe](https://img.shields.io/static/v1?label=MediaPipe&message=Vision&color=0097A7&style=flat-square&logo=mediapipe&logoColor=white)
-![Node.js](https://img.shields.io/static/v1?label=Node.js&message=24&color=339933&style=flat-square&logo=nodedotjs&logoColor=white)
-![Colyseus](https://img.shields.io/static/v1?label=Colyseus&message=Realtime&color=5B40A4&style=flat-square)
-![LiveKit](https://img.shields.io/static/v1?label=LiveKit&message=Media&color=6B36FF&style=flat-square&logo=livekit&logoColor=white)
-
-[개인 포트폴리오에서 프로젝트 보기](https://jj-yurim.github.io/Portfolio/#projects)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
+![LiveKit](https://img.shields.io/badge/LiveKit-WebRTC-0A0A0A)
 
 </div>
 
@@ -21,47 +19,18 @@
 
 ## 왜 만들었나
 
-브라우저에서 즐기는 숨바꼭질에 몸을 움직이는 재미를 더하고자 했습니다. 웹캠 동작을 입력으로 활용하고, 미로를 돌아다니며 얻은 탐색 정보를 팀원과 교환해 함께 길을 찾도록 설계했습니다.
+까꿍은 키보드 입력을 넘어 몸의 움직임과 가까운 사람의 목소리를 게임 경험에 연결합니다. 좁은 시야, 개인 지도, 제한된 음성 범위로 상대가 어디 있는지 추리하게 하고, 가공된 실제 얼굴로 함께 플레이하는 존재감을 더합니다.
 
-| 구분 | 내용 |
-| --- | --- |
-| 서비스 유형 | 웹캠 제스처 기반 실시간 3D 게임 |
-| 사용자 흐름 | 방 입장 → 조작 확인 → 숨바꼭질 및 미로 탐색 → 지도 정보 교환 |
-| 구성 | React·Three.js 클라이언트 · Colyseus 게임 서버 · 공유 프로토콜 |
+1. 장치를 점검하고 몸의 중립 자세를 보정합니다.
+2. 역할별 연습을 거쳐 미로에서 탐색·추적·탈출을 진행합니다.
+3. 서버가 이동과 승패를 판정하고 각자에게 보이는 정보만 전달합니다.
 
----
-
-## 기술 스택
-
-| 영역 | 기술 |
-| --- | --- |
-| Frontend | React 19, Vite, Three.js, React Three Fiber |
-| 실시간 게임 | Node.js 24, Colyseus, TypeScript |
-| 입력 및 미디어 | MediaPipe Tasks Vision, LiveKit |
-| 워크스페이스 | pnpm, 공유 게임 로직 및 메시지 타입 |
-
----
-
-## 핵심 기능
-
-- **동작 인식 조작** · 웹캠에서 인식한 자세와 제스처를 게임 입력으로 처리합니다.
-- **실시간 3D 멀티플레이** · 같은 방의 플레이어가 미로를 탐색하며 게임 상태를 공유합니다.
-- **지도 정보 교환** · 교환을 수락하면 팀원이 발견한 길과 벽이 내 탐색 정보에 반영됩니다.
-
-### 이용 흐름
-
-1. 웹에서 방에 들어가 키보드 또는 카메라 조작을 확인하고 경기를 시작합니다.
-2. 미로를 이동하면서 눈앞의 통로와 벽을 관찰합니다. 내 미니맵에는 지금까지 알게 된 지형과 확인한 출구가 반영됩니다.
-3. 다른 플레이어에게 지도 교환을 요청하고 상대가 수락하면, 교환한 지형이 반영된 미니맵으로 이어서 탐색합니다.
-
-| 영역 | 확인할 코드 |
-| --- | --- |
-| 입력 전환 | [키보드 전환 로직](apps/web/src/features/input/input-fallback.ts) |
-| 방과 멀티플레이 메시지 | [게임 룸](server/src/rooms/KkakkungRoom.ts) · [이벤트 스키마](packages/protocol/src/game-messages/events.ts) |
-| 지도 교환 UI | [교환 패널](apps/web/src/features/game/map/ExchangePanel.tsx) · [교환 화면 모델](apps/web/src/features/game/map/exchange-presenter.ts) |
-| 플레이어별 지도 | [개인 뷰를 지도 데이터로 변환](apps/web/src/features/game/map/map-draw-model.ts) · [Canvas 렌더링](apps/web/src/features/game/map/minimap-render.ts) |
-
----
+| 구분        | 내용                                                         |
+| ----------- | ------------------------------------------------------------ |
+| 서비스 유형 | PC 웹 기반 1인칭 3D 멀티플레이 숨바꼭질                      |
+| 기본 경기   | 6인, 도망자 3명·술래 3명, 180초                              |
+| 주요 경험   | 모션 입력, 개인 시야·지도, 술래 장비, 얼굴 합성, 근거리 음성 |
+| 아키텍처    | React·R3F 웹 + Colyseus 권위 서버 + LiveKit                  |
 
 ## 담당 역할
 
@@ -89,46 +58,191 @@
 | `EXCHANGE_ACCEPT` | 교환 수락 요청 |
 | `EXCHANGE_COMPLETED` | 교환 완료와 플레이어별 지도 버전 전달 |
 
----
+[개인 포트폴리오](https://jj-yurim.github.io/Portfolio/#projects)
 
-## 시스템 흐름
+## 기술 스택
+
+| 영역      | 기술                                             |
+| --------- | ------------------------------------------------ |
+| Frontend  | React 19, TypeScript, Vite                       |
+| 3D 렌더링 | three.js, React Three Fiber, 단일 Canvas         |
+| 모션 추론 | MediaPipe Tasks Vision, Web Worker               |
+| 게임 서버 | Node.js 24, Colyseus Room, Express               |
+| 공개 계약 | TypeScript 공유 패키지, zod, Colyseus Schema     |
+| 얼굴·음성 | LiveKit Cloud, WebRTC SFU                        |
+| 검증      | Vitest, Playwright, 계약·맵·Cloud·부하 시험 도구 |
+| 인프라 | Docker Compose, nginx |
+
+## A. 문서 범위
+
+이 문서는 게임의 사용자 흐름, 웹·서버·미디어의 책임, 로컬 실행과 확인 범위를 설명합니다. 게임 규칙과 상태는 [게임 엔진](packages/game-core/src/match/engine.ts)과 [공유 메시지](packages/protocol/src/game-messages/events.ts)에서 확인할 수 있습니다.
+
+개인 기여는 프론트엔드 게임 UI, 플레이 HUD, 장비 인터랙션, 장치 점검 화면입니다. 아래 권위 서버·미디어·성능 설명은 팀 구조와 팀 측정 결과를 다룹니다.
+
+## B. 목표 서비스 및 구현 정도
+
+### 목표 사용자 흐름
+
+```text
+홈 → 방 생성·참가 → 대기실 → 장치 점검·준비
+    → 역할별 팀 연습 → 맵 준비·미디어 연결 → 카운트다운
+    → 경기 → 결과 → 재경기 또는 로비
+```
+
+### 제공 범위
+
+| 영역      | 현재 범위                                          |
+| --------- | -------------------------------------------------- |
+| 일반 방   | 3:3 멀티플레이                                     |
+| 시연 방   | 2:2, 직접 고르는 고정 자리, 발표 재현용 배치       |
+| 데모 방   | 운영자 1명과 서버 인형 5명                         |
+| 튜토리얼  | 서버 방·LiveKit 없이 혼자 체험                     |
+| 모션 조작 | 몸 기울이기·고개 회전·역할별 손동작, 키보드 폴백   |
+| 경기      | 이동·포획·장비·지도 교환·개인 출구·승패            |
+| 미디어    | 얼굴 가공·합성, 근거리 음성, 서버 발급 권한        |
+| 범위 밖   | 미정 도망자 아이템은 MVP 완료 항목에 포함하지 않음 |
+
+데모·시연 방은 등록 이메일 등 입장 조건을 따릅니다. 구현 상태와 실제 Cloud·카메라·다인 접속 검증은 구분하며, 실제 카메라·음성 연동에는 아래 로컬 자산과 서비스 설정이 필요합니다.
+
+## C. 게임 상태 및 데이터 구조
+
+게임의 중심은 관계형 DB ERD보다 **서버의 경기 상태와 참가자별 개인 뷰**입니다.
 
 ```mermaid
 flowchart LR
-  A["웹캠 또는 키보드 입력"] --> B["웹 클라이언트"]
-  B <-->|"공유 프로토콜"| C["Colyseus 게임 서버"]
-  C --> D["팀원 탐색 정보"]
-  B --> E["내 탐색 정보"]
-  D --> F["미니맵"]
-  E --> F
+    Input[웹캠·키보드 입력] --> Web[React 웹]
+    Web -->|명령| Server[Colyseus Room]
+    Server --> Core[서버 전용 game-core]
+    Core --> State[서버 경기 상태]
+    State --> View[참가자별 개인 뷰]
+    View -->|공개 계약| Web
+    Web <-->|가공 얼굴·음성| Media[LiveKit]
 ```
 
-### 폴더 구조
+### 구조의 특징
 
-```
-apps/web/   3D 화면·동작 인식·미니맵
-server/     실시간 룸과 게임 상태
-packages/   게임 로직과 공유 프로토콜
-tests/      계약·통합 테스트
-```
+- `packages/game-core`는 이동·포획·승패·맵 검증을 담당하는 서버 전용 규칙입니다.
+- `packages/protocol`은 웹과 서버가 공유하는 전송 계약과 런타임 검증을 담습니다.
+- 웹에는 서버 전체 맵·튜닝·비밀을 전달하거나 import하지 않습니다.
+- 미디어 권한은 서버가 발급하며 경기 단계와 세대에 따라 관리합니다.
 
----
+## D. 게임 판정 및 입력 처리 알고리즘
 
-## 실행 방법
+### 서버 판정
 
-Node.js 24.19.0과 pnpm 11.19.0을 사용합니다. 저장소 루트에서 실행합니다.
+서버는 50ms 간격으로 입력을 처리하고 이동·포획·시야·승패를 판정합니다. 참가자에게는 정면 좌우 40도·3.5칸 범위와 벽 가림을 반영한 정보만 보냅니다. 이미 탐색한 영역은 개인 지도에 남습니다.
+
+### 모션 입력
+
+브라우저의 Worker가 얼굴·상체·손동작을 추론해 게임 명령으로 변환합니다. 추론 정지, 유효한 얼굴 소실, 카메라 종료, Worker 오류에는 키보드로 전환하며 모션 복귀 시 다시 보정합니다.
+
+탈출 자세 판정은 브라우저의 입력입니다. 서버는 도전 상태·시간·위치를 검증하며, 카메라 원본을 분석해 자세를 재판정하는 구조로 설명하지 않습니다.
+
+### 정보와 음성 범위
+
+도망자는 서로 지도를 교환할 수 있고, 교환 흔적은 술래에게 단서가 됩니다. 음성은 직선거리가 아닌 벽을 돌아가는 경로 기준 5칸 안에서 들리도록 제어합니다.
+
+## E. 핵심 기능
+
+### 1. 장치 점검과 역할별 연습
+
+카메라·얼굴 추적·중립 자세·입력을 확인한 뒤 역할에 맞는 조작을 연습합니다. 준비 단계와 실제 경기 단계를 구분해 시작 전 상태를 안내합니다.
+
+### 2. 역할별 HUD와 장비
+
+술래는 감지기·덫을 설치해 위치 단서를 얻거나 도망자를 구속합니다. 도망자는 개인 지도·지도 교환·출구 도전 상태를 확인합니다.
+
+### 3. 실제 얼굴과 근거리 음성
+
+브라우저에서 얼굴 윤곽을 잘라 흑백으로 가공하고 아바타에 합성합니다. 대기실에서는 준비 중 가공된 96px JPEG 한 장을 게임 서버를 통해 같은 방에 전달하고, 연습·경기 미디어는 LiveKit 경로를 사용합니다. 원본 카메라 영상과 가공 얼굴 전송을 구분합니다.
+
+### 4. 탈출·포획·재접속
+
+도망자는 자기 출구에서 지정된 팔 자세를 1.2초 유지해 탈출합니다. 경기 중 연결이 끊기면 25초 복귀 유예를 주며, 캐릭터는 제자리에 남아 포획될 수 있습니다. 방 종류별 결과 정책은 [게임 룸](server/src/rooms/KkakkungRoom.ts)에서 확인할 수 있습니다.
+
+## F. AI 기술 활용
+
+### 서비스 기능에서의 AI
+
+MediaPipe Tasks Vision을 브라우저의 동작 인식에 사용합니다. 이는 생성형 AI로 텍스트나 이미지를 만드는 기능과 구분되는 **실시간 비전 추론**입니다. 인식 결과를 입력으로 변환하고 경기 규칙은 권위 서버가 처리합니다.
+
+## G. 실행 방법
+
+### 사전 요구 사항
+
+| 항목        | 버전·조건                      |
+| ----------- | ------------------------------ |
+| Node.js     | 24.19.0                        |
+| pnpm        | 11.19.0                        |
+| 제품 체험   | PC 브라우저, 카메라·음성 장치  |
+| 실제 미디어 | LiveKit 및 제품 서버 운영 설정 |
+
+저장소 루트에서 실행합니다.
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm setup:env
+pnpm exec playwright install chromium
 pnpm dev
 ```
 
-기본 주소는 웹 `http://localhost:5173`, 게임 서버 `http://localhost:2567`입니다. 키보드로 조작을 확인할 수 있습니다. 카메라 입력은 [모델 및 SDK 안내](apps/web/public/models/README.md)에 따라 로컬 자산을 준비해야 합니다.
+| 주소                                | 용도                    |
+| ----------------------------------- | ----------------------- |
+| `http://localhost:5173`             | 웹 개발 서버            |
+| `http://localhost:2567/health/live` | 게임 서버 헬스 체크     |
+| `/play`                             | 제품 화면 진입          |
+| `/preview`                          | 렌더링 검수용 합성 장면 |
 
-[제3자 자산과 라이선스 고지](docs/third-party-assets.md)
+기본 개발 설정은 미디어가 꺼진 진단 프로필입니다. 개발 빌드의 `/`는 초대 fragment가 없으면 진단 화면을 표시할 수 있습니다.
 
-### 로컬에서 확인할 순서
+제품 게임에는 `SERVER_PROFILE=product`, `MEDIA_MODE=livekit`과 LiveKit·운영 설정이 필요합니다. 현재 구현은 `NODE_ENV=production`을 거절하며 제품 배포도 `development`를 사용하므로 임의로 바꾸지 않습니다. [서버 환경 변수 예시](server/.env.example)를 참고합니다. 카메라 입력에는 [모델·SDK 안내](apps/web/public/models/README.md)에 따라 별도로 준비한 자산이 필요합니다.
 
-- 키보드로 미로를 이동하며 새 통로와 벽이 미니맵에 들어오는지 확인합니다. 지도 교환은 두 플레이어로 접속해서 요청, 수락, 미니맵 갱신 순으로 봅니다.
-- `pnpm test:maps`는 맵 생성과 경로 연결성 테스트를 실행합니다. 카메라 조작까지 검증하려면 위 모델 안내에 따라 별도 자산을 준비해야 합니다.
+웹 API 기본값은 같은 출처의 `/api`입니다. 직접 지정할 때는 `VITE_API_BASE_URL=http://127.0.0.1:2567/api`처럼 접두사를 포함합니다.
+
+## H. 기타 기록
+
+### 저장소 구조
+
+```text
+.
+├─ apps/web/            # 화면·3D 장면·입력·Worker·미디어
+├─ server/              # 입장·세션·Room·권위 판정·운영 IO
+├─ packages/protocol/   # 공개 계약·Schema·검증
+├─ packages/game-core/  # 서버 전용 순수 규칙
+├─ tests/               # 계약·부하·Cloud·E2E
+├─ docs/                # 제3자 자산 및 고지
+├─ infra/
+└─ scripts/
+```
+
+### 검증 명령과 측정 범위
+
+```bash
+pnpm verify
+pnpm test:maps
+```
+
+`verify`는 포맷·lint·의존 경계·타입·단위/통합·빌드·공개 번들·제품 자산·E2E를 검사합니다. 제품 자산과 브라우저가 필요한 항목은 해당 로컬 자산과 Playwright 브라우저를 준비한 상태에서 확인합니다.
+
+팀의 기존 측정에서 `maze-v1`·6명·3,600틱의 게임 코어·개인 뷰 조건을 적용했을 때 JSON 전송량은 `356 → 56.8 KB/s`였습니다. 게임 서버만 사용한 60클라이언트·30분 부하 시험도 별도로 기록했습니다. 이 수치는 미디어를 포함한 종단 간 측정으로 사용하지 않습니다.
+
+### 트러블슈팅과 설계에서 확인한 점
+
+| 상황                                     | 대응                                   |
+| ---------------------------------------- | -------------------------------------- |
+| 카메라·추론 중단                         | 키보드 폴백과 재보정                   |
+| 전체 상태 전송으로 정보 노출·전송량 증가 | 서버 상태에서 참가자별 개인 뷰 생성    |
+| 발표마다 시작 자리·출구가 바뀜           | 시연 방의 자리·배치 고정               |
+| 경기 중 새로고침으로 즉시 무효           | 재접속 유예와 자리 복구                |
+| 대기실 미디어가 Cloud 좌석을 선점        | 가공 얼굴 사진과 경기 미디어 경로 분리 |
+
+### 문서와 개선 방향
+
+| 확인할 코드와 문서 | 내용 |
+| --- | --- |
+| [웹 앱](apps/web/src/) · [게임 룸](server/src/rooms/KkakkungRoom.ts) | 게임 화면·입장·방 상태 |
+| [게임 코어](packages/game-core/src/) · [프로토콜](packages/protocol/src/) | 규칙·지도·전송 계약 |
+| [미디어 환경 변수](server/.env.example) · [모델 안내](apps/web/public/models/README.md) | 카메라와 LiveKit 설정 |
+| [제3자 자산](docs/third-party-assets.md) | 에셋의 출처와 라이선스 고지 |
+
+다인 접속과 카메라·음성을 함께 사용하는 검증은 로컬 키보드 검증 및 게임 서버 단독 부하 검증과 별도로 기록합니다.
